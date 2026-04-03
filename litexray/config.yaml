@@ -1,0 +1,50 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  read_timeout: 10s
+  write_timeout: 10s
+  idle_timeout: 60s
+
+database:
+  path: "./data/litexray.db"
+  wal_mode: true
+  max_connections: 100
+
+jwt:
+  secret: "CHANGE_THIS_SECRET_IN_PRODUCTION_MIN_32_CHARS"
+  access_expiry: 24h
+  refresh_expiry: 168h
+
+telegram:
+  token: ""
+  admin_ids: []
+  webhook_path: "/api/v1/telegram/webhook"
+  payment_provider_token: ""
+
+xray:
+  core_path: "/usr/local/bin/xray"
+  config_path: "./data/xray_config.json"
+  geosite_path: "/usr/share/xray/geosite.dat"
+  geoip_path: "/usr/share/xray/geoip.dat"
+
+security:
+  hwid_enabled: true
+  hwid_fallback_limit: 2
+  torrent_blocking: true
+  rate_limit_requests: 100
+  rate_limit_window: 1m
+
+subscription:
+  enable_page: true
+  custom_css: ""
+  custom_js: ""
+  supported_formats: ["clash", "singbox", "base64", "raw"]
+
+billing:
+  currency: "USD"
+  tax_rate: 0.0
+
+logging:
+  level: "info"
+  format: "json"
+  output: "./data/panel.log"

@@ -1,0 +1,22 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  read_timeout: 10s
+  write_timeout: 10s
+  idle_timeout: 120s
+
+database:
+  path: "litexray.db"
+
+jwt:
+  secret: "change-this-to-a-secure-random-string-min-32-chars"
+  expiration: 24h
+  refresh_expiry: 168h
+
+telegram:
+  bot_token: ""
+  admin_ids: []
+
+xray:
+  config_path: "/etc/xray/config.json"
+  bin_path: "/usr/local/bin/xray"
